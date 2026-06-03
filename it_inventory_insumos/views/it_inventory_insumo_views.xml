@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_it_inventory_insumo_tree" model="ir.ui.view">
+        <field name="name">it.inventory.insumo.tree</field>
+        <field name="model">it.inventory.insumo</field>
+        <field name="arch" type="xml">
+            <tree string="Insumos IT" decoration-danger="stock_bajo" decoration-success="not stock_bajo">
+                <field name="name"/>
+                <field name="categoria"/>
+                <field name="sede"/>
+                <field name="cantidad_stock"/>
+                <field name="cantidad_minima"/>
+                <field name="precio_unitario"/>
+                <field name="proveedor_id"/>
+                <field name="estado_stock" widget="badge" decoration-danger="estado_stock == 'bajo'" decoration-success="estado_stock == 'ok'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_it_inventory_insumo_form" model="ir.ui.view">
+        <field name="name">it.inventory.insumo.form</field>
+        <field name="model">it.inventory.insumo</field>
+        <field name="arch" type="xml">
+            <form string="Insumo IT">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej. Tóner HP 85A"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="categoria"/>
+                            <field name="sede"/>
+                            <field name="proveedor_id" options="{'no_create_edit': False}"/>
+                        </group>
+                        <group>
+                            <field name="cantidad_stock"/>
+                            <field name="cantidad_minima"/>
+                            <field name="precio_unitario"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="estado_stock" widget="badge" decoration-danger="estado_stock == 'bajo'" decoration-success="estado_stock == 'ok'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" attrs="{'invisible': [('stock_bajo', '=', False)]}">
+                        <strong>Alerta:</strong> el stock actual está por debajo de la cantidad mínima definida.
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_it_inventory_insumo_search" model="ir.ui.view">
+        <field name="name">it.inventory.insumo.search</field>
+        <field name="model">it.inventory.insumo</field>
+        <field name="arch" type="xml">
+            <search string="Buscar insumos IT">
+                <field name="name"/>
+                <field name="proveedor_id"/>
+                <filter name="stock_bajo" string="Stock bajo" domain="[('stock_bajo', '=', True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_sede" string="Sede" context="{'group_by': 'sede'}"/>
+                    <filter name="group_categoria" string="Categoría" context="{'group_by': 'categoria'}"/>
+                    <filter name="group_estado_stock" string="Estado" context="{'group_by': 'estado_stock'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_it_inventory_insumo" model="ir.actions.act_window">
+        <field name="name">Insumos IT</field>
+        <field name="res_model">it.inventory.insumo</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_it_inventory_insumo_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer insumo IT.</p>
+            <p>Registra stock, mínimo, sede y proveedor para controlar reposiciones.</p>
+        </field>
+    </record>
+</odoo>

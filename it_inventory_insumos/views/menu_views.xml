@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_it_inventory_root" name="Insumos IT" sequence="10"/>
+    <menuitem id="menu_it_inventory_insumos" name="Control de insumos" parent="menu_it_inventory_root" action="action_it_inventory_insumo" sequence="10"/>
+</odoo>
